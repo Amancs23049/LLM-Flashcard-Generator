@@ -2,7 +2,7 @@ services:
   - type: web
     name: flashai-streamlit
     runtime: python
-    plan: starter
+    plan: free
     rootDir: LLM_flashcard_generator-main
     buildCommand: pip install -r requirements.txt
     startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
@@ -10,10 +10,6 @@ services:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: FLASHCARD_STORAGE_DIR
-        value: /var/data/flashcard_decks
+        value: /tmp/flashcard_decks
       - key: LLM_BACKEND
         value: heuristic
-    disk:
-      name: flashcard-data
-      mountPath: /var/data
-      sizeGB: 1
