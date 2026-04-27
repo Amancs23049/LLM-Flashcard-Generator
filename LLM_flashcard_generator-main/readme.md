@@ -76,6 +76,12 @@ http://localhost:8501
 
 This repo includes a `render.yaml` blueprint for deployment.
 
+Live app:
+
+```text
+https://flashai-streamlit.onrender.com
+```
+
 ### Option 1: Blueprint deploy
 
 1. Push this repository to GitHub.
