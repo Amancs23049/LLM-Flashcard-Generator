@@ -1,6 +1,12 @@
 # LLM-Powered Flashcard Generator
 
-This project is a Streamlit app that turns study material into flashcards using a local Hugging Face language model.
+This project is a Streamlit app that turns study material into flashcards using a lightweight built-in generator by default, with optional support for an API-based LLM.
+
+Live app:
+
+```text
+https://flashai-streamlit.onrender.com
+```
 
 You can:
 - upload `.pdf`, `.txt`, or `.docx` files
@@ -14,25 +20,24 @@ You can:
 
 - Python
 - Streamlit
-- Hugging Face Transformers
-- PyTorch
 - PyPDF2
 - python-docx
+- requests
+- beautifulsoup4
 - Plotly
 
 ## Project Structure
 
 ```text
 LLM_flashcard_generator-main/
-  LLM_flashcard_generator-main/
-    app.py
-    requirements.txt
-    readme.md
-    utils/
-    flashcard_decks/
+  app.py
+  requirements.txt
+  readme.md
+  utils/
+  flashcard_decks/
 ```
 
-Important: the runnable app files are inside the inner `LLM_flashcard_generator-main` folder.
+Important: the runnable app files are inside the `LLM_flashcard_generator-main` folder.
 
 ## How to Run
 
@@ -41,7 +46,7 @@ Important: the runnable app files are inside the inner `LLM_flashcard_generator-
 From PowerShell:
 
 ```powershell
-cd "C:\Users\pande\OneDrive\Desktop\LLM_flashcard_generator-main\LLM_flashcard_generator-main"
+cd "C:\Users\pande\OneDrive\Documents\LLM-PROJECT-main\LLM_flashcard_generator-main"
 ```
 
 ### 2. Create a virtual environment
@@ -74,11 +79,17 @@ After that, open the local URL shown in the terminal, usually:
 http://localhost:8501
 ```
 
-## First Run Notes
+## Deploy on Render
 
-- The app downloads the Hugging Face model `google/flan-t5-base` the first time you generate flashcards.
-- Because of that, the first generation may take longer than later runs.
-- Internet access is required for the first model download.
+This repo includes a `render.yaml` blueprint for deployment.
+
+The deployed app is available at:
+
+```text
+https://flashai-streamlit.onrender.com
+```
+
+The free Render deployment uses temporary storage for saved decks, so saved deck files may disappear after a restart or redeploy.
 
 ## Supported Inputs
 
@@ -106,7 +117,7 @@ You are probably running commands from the outer folder instead of the inner app
 Use:
 
 ```powershell
-cd "C:\Users\pande\OneDrive\Desktop\LLM_flashcard_generator-main\LLM_flashcard_generator-main"
+cd "C:\Users\pande\OneDrive\Documents\LLM-PROJECT-main\LLM_flashcard_generator-main"
 ```
 
 ### `streamlit` is not recognized
@@ -117,9 +128,9 @@ Use:
 py -m streamlit run app.py
 ```
 
-### Model download is slow
+### Generated cards are basic
 
-That is normal on the first run because `google/flan-t5-base` must be downloaded and cached locally.
+The default `heuristic` backend is designed for reliable deployment. Set `LLM_BACKEND=api` with API credentials for better card quality.
 
 ## Screenshots
 
@@ -130,4 +141,4 @@ Sample screenshots are included in the repository for UI preview.
 - Add better duplicate-question filtering
 - Support more export formats and customization
 - Improve generation quality for longer source text
-- Add deployment instructions for Streamlit Cloud or Hugging Face Spaces
+- Add persistent cloud storage for saved decks
